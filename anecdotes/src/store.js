@@ -2,15 +2,18 @@
 import { create } from 'zustand'
 import anecdoteService from './services/anecdotes'
 
-const useAnecdoteStore = create((set) => ({
+const useAnecdoteStore = create((set, get) => ({
   anecdotes: [],
   filter: '',
   actions: {
-    vote: (id) => {
+    vote: async (id) => {
+      const anecdote = get().anecdotes.find((a) => a.id === id)
+      const updated = await anecdoteService.update({
+        ...anecdote,
+        votes: anecdote.votes + 1,
+      })
       set((state) => ({
-        anecdotes: state.anecdotes.map((a) => 
-          a.id === id ? {...a, votes: a.votes + 1 } : a
-        ),
+        anecdotes: state.anecdotes.map((a) => (a.id === id ? updated : a)),
       }))
     },
     add: async (content) => {
