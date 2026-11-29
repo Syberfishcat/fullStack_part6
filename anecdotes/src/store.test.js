@@ -39,5 +39,23 @@ describe('anecdote store', () => {
         expect(result.current.map((a) => a.votes)).toEqual([5, 3, 1])
     })
 
+    it('useAnecdotes returens only ancedotes matching the filter', () => {
+        useAnecdoteStore.setState({
+            anecdotes: [
+            { id: '1', content: 'Real artists ship code', votes: 7 },
+            { id: '2', content: 'Simplicity is the ultimate sophistication', votes: 5 },
+            { id: '3', content: 'Untested CODE is broken code', votes: 3 },
+            ],
+            filter: 'code',
+        })
+
+        const { result } = renderHook(() => useAnecdotes())
+
+        expect(result.current.map((a) => a.content)).toEqual([
+            'Real artists ship code',
+            'Untested CODE is broken code', 
+        ])
+    })
+
     
 })
