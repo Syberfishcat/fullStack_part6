@@ -19,7 +19,7 @@ describe('anecdote store', () => {
 
         await useAnecdoteStore.getState().actions.initialize()
 
-        expect(anecdoteService.getAll).toHaveBeenCalled(1)
+        expect(anecdoteService.getAll).toHaveBeenCalledTimes(1)
         expect(useAnecdoteStore.getState().anecdotes).toEqual(mockAnecdotes)
 
     })
