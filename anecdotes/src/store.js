@@ -36,6 +36,12 @@ export const useAnecdoteStore = create((set, get) => ({
   },
 }))
 
-export const useFilter = () => useAnecdoteStore((state) => state.filter)
-export const useAnecdotes = () => useAnecdoteStore((state) => state.anecdotes)
+export const useAnecdotes = () => {
+  const anecdotes = useAnecdoteStore((state) => state.anecdotes)
+  const filter = useAnecdoteStore((state) => state.filter)
+
+  return anecdotes
+    .filter((a) => a.content.toLowerCase().includes(filter.toLowerCase()))
+    .toSorted((a, b) => b.votes - a.votes)
+}
 export const useAnecdoteActions = () => useAnecdoteStore((state) => state.actions)
