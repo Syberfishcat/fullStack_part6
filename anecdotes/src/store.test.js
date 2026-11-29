@@ -57,5 +57,26 @@ describe('anecdote store', () => {
         ])
     })
 
+    it('voting increase the number of votes for an anecdote', async () => {
+        useAnecdoteStore.setState({
+            anecdotes: [
+                { id: '1', content: 'Voted on', votes: 3 },
+                { id: '2', content: 'Untouched', votes: 5 },
+            ],
+        })
+        anecdoteService.update.mockImplementation(async (anecdote) => anecdote)
+
+        await useAnecdoteStore.getState().actions.vote('1')
+
+        const anecdotes = useAnecdoteStore.getState().anecdotes
+        expect(anecdotes.find((a) => a.id === '1').votes).toBe(4)
+        expect(anecdotes.find((a) => a.id === '2').votes).toBe(5)
+        expect(anecdoteService.update).toHaveBeenCalledWith({
+            id: '1',
+            content: 'Voted on',
+            votes: 4,
+        })
+    })
+
     
 })
