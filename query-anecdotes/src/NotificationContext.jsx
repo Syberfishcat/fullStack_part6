@@ -1,4 +1,4 @@
-import { createContext, useState, useContext } from 'react'
+import { createContext, useState } from 'react'
 
 const NotificationContext = createContext()
 
@@ -17,5 +17,4 @@ export const NotificationContextProvider = (props) => {
   )
 }
 
-export const useNotificationValue = () => useContext(NotificationContext).notification
-export const useNotify = () => useContext(NotificationContext).notify
+export default NotificationContext
