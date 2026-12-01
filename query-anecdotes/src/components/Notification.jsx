@@ -1,4 +1,7 @@
+import { useNotificationValue } from "../NotificationContext"
+
 const Notification = () => {
+  const notification = useNotificationValue()
   const style = {
     border: "solid",
     padding: 10,
@@ -6,9 +9,9 @@ const Notification = () => {
     marginBottom: 5,
   }
 
-  if (true) return null
+  if (!notification) return null
 
-  return <div data-testid="notification" style={style}></div>
+  return <div data-testid="notification" style={style}>{notification}</div>
 }
 
 export default Notification
